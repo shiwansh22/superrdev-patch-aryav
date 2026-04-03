@@ -9,9 +9,26 @@ export default function App() {
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
 
-  const { tasks, total, loading, error } = useTasks(query, status, page, 10);
+  // Fetch tasks based on debounced query, status, and page
+  const { tasks, total, loading, error } = useTasks(debouncedQuery, status, page, 10);
 
   const totalPages = Math.ceil(total / 10);
+
+  const [debouncedQuery, setDebouncedQuery] = useState(query);
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    setDebouncedQuery(query);
+  }, 300);
+
+  return () => clearTimeout(timer);
+}, [query]);
+
+
+// Reset page to 1 when query or status changes
+useEffect(() => {
+  setPage(1);
+}, [query, status]);
 
   return (
     <div className="app">

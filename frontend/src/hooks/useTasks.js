@@ -8,8 +8,10 @@ export function useTasks(query, status, page, pageSize) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+  
     setLoading(true);
-
+    setError(null);
+    
     fetchTasks({ query, status, page, pageSize })
       .then((data) => {
         setTasks(data.items);
@@ -18,6 +20,7 @@ export function useTasks(query, status, page, pageSize) {
       })
       .catch((err) => {
         setError(err.message);
+        setLoading(false);
       });
   }, [query, status, page, pageSize]);
 
